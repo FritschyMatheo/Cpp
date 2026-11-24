@@ -1,6 +1,7 @@
 #include <iostream>
 #include "PokemonCard.h"
 #include "EnergyCard.h"
+#include "TrainerCard.h"
 using namespace std;
 
 int main() {
@@ -10,6 +11,9 @@ int main() {
 
     EnergyCard eau("Eau");
     eau.displayInfo();
+
+    TrainerCard trainer1("Professeur platane");
+    trainer1.displayInfo();
 
     return 0;
 }
