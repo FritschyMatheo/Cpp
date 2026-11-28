@@ -1,6 +1,7 @@
 # Répertoire de cours de C++
 
 ```
-/TDs        <-- Répertoires de Tds
+/TDs        <-- Répertoire de TD
+/TPs        <-- Répertoire de TP
 /Tuto-6h
 ```
