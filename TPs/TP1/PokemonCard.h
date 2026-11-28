@@ -22,6 +22,7 @@ class PokemonCard : public Card {
                     int maxHP, int hp, attack attacks);
         virtual ~PokemonCard() = default;
         void displayInfo() override;
+        void heal();
 };
 
 #endif

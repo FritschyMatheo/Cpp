@@ -21,3 +21,7 @@ void PokemonCard::displayInfo() {
              << ", degats: " << get<3>(a) << ")" << endl;
     }
 }
+
+void PokemonCard::heal() {
+    hp = maxHP;
+}
