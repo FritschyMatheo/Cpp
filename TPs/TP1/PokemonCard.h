@@ -18,11 +18,19 @@ class PokemonCard : public Card {
         attack attacks;
     public:
         PokemonCard(){};
-        PokemonCard(std::string cardName, std::string pokemonType, int evolutionLevel,
-                    int maxHP, int hp, attack attacks);
+        PokemonCard(std::string cardName, std::string pokemonType, std::string familyName,
+                    int evolutionLevel, int maxHP,
+                    int cost1, std::string description1, int damage1,
+                    int cost2, std::string description2, int damage2);
         virtual ~PokemonCard() = default;
         void displayInfo() override;
         void heal();
+        void addEnergy();
+        void takeDamage(int damage);
+        bool isAlive() const;
+        bool hasEnoughEnergy(int indexAttack) const;
+        std::string getAttackDescription(int indexAttack) const;
+        int getAttackDamage(int indexAttack) const;
 };
 
 #endif

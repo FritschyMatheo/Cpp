@@ -10,6 +10,7 @@ class Card {
         Card(std::string cardName) : cardName(cardName) {}
         virtual ~Card() = default;
         virtual void displayInfo()=0;
+        std::string getName() const { return cardName; }
 };
 
 #endif

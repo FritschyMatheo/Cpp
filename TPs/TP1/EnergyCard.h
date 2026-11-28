@@ -11,6 +11,7 @@ class EnergyCard : public Card {
         EnergyCard(std::string energyType);
         virtual ~EnergyCard() = default;
         void displayInfo() override;
+        std::string getEnergyType() const;
 };
 
 #endif

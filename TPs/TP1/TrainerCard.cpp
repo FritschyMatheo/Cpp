@@ -2,10 +2,14 @@
 #include <iostream>
 using namespace std;
 
-TrainerCard::TrainerCard(string _trainerName) :
-            Card(_trainerName), trainerEffect("Heal all your action pokemon") {}
+TrainerCard::TrainerCard(string _trainerName, string _trainerEffect) :
+            Card(_trainerName), trainerEffect(_trainerEffect) {}
 
 void TrainerCard::displayInfo() {
-    cout << "\n- Name: " << cardName
-            << "\n- Effet: " << trainerEffect;
+    cout << "Trainer Card - Name: " << cardName
+            << ", Effect: " << trainerEffect << endl;
+}
+
+string TrainerCard::getEffect() const {
+    return trainerEffect;
 }
