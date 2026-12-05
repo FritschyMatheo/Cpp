@@ -1,17 +1,26 @@
 #include "GaussianGenerator.h"
 #include <cmath>
+#include <cstdlib>
 
 const double PI = 3.1415926535897932384626;
 
+GaussianGenerator::GaussianGenerator() : 
+    TimeSeriesGenerator(1),
+    ecartType(1),
+    moyenne(0)
+{
+    srand(seed);
+}
 GaussianGenerator::GaussianGenerator(int _seed, double _ecartType, double _moyenne) : 
-TimeSeriesGenerator(_seed),
-ecartType(_ecartType),
-moyenne(_moyenne)
-{}
+    TimeSeriesGenerator(_seed),
+    ecartType(_ecartType),
+    moyenne(_moyenne)
+{
+    srand(seed);
+}
 
 std::vector<double> GaussianGenerator::generateTimeSeries(int taille) {
     std::vector<double> vecteur;
-    srand(seed);
     double U1, U2, Z, X;
 
     for(int i = 0; i < taille; i++) {

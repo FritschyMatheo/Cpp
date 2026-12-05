@@ -8,6 +8,7 @@ class GaussianGenerator : public TimeSeriesGenerator {
         double ecartType;
         double moyenne;
     public:
+        GaussianGenerator();
         GaussianGenerator(int seed, double ecartType, double moyenne);
         std::vector<double> generateTimeSeries(int) override;
 };

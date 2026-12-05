@@ -35,5 +35,9 @@ int main() {
     g5.printTimeSeries(s5);
     g6.printTimeSeries(s6);
 
+    GaussianGenerator g7;
+    StepGenerator g8;
+    SinWaveGenerator g9;
+    
     return 0;
 }
