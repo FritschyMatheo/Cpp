@@ -1,12 +1,11 @@
 #include "StepGenerator.h"
-#include <cmath>
 #include <cstdlib>
 
 StepGenerator::StepGenerator() : TimeSeriesGenerator(1) {
-    srand(seed); // graine posee une seule fois : les appels suivants continuent la suite
+    srand(seed);
 }
 StepGenerator::StepGenerator(int _seed) : TimeSeriesGenerator(_seed) {
-    srand(seed); // graine posee une seule fois : les appels suivants continuent la suite
+    srand(seed);
 }
 
 std::vector<double> StepGenerator::generateTimeSeries(int taille) {
