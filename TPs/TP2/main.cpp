@@ -1,43 +1,55 @@
-#include <iostream>
-#include "GaussianGenerator.h"
-#include "StepGenerator.h"
 #include "SinWaveGenerator.h"
-
+#include "StepGenerator.h"
+#include "GaussianGenerator.h"
+#include "TimeSeriesDataset.h"
+#include "KNN.h"
+#include <iostream>
 #include <vector>
+
 using namespace std;
 
 int main() {
 
-    cout << "Gaussien\n";
-    GaussianGenerator g1(1,5.0,5.0);
-    GaussianGenerator g2(1, 1.0, 100.0);
-    vector<double> s1 = g1.generateTimeSeries(15);
-    vector<double> s2 = g2.generateTimeSeries(15);
-    g1.printTimeSeries(s1);
-    //g1.printTimeSeries(s2);
-    g2.printTimeSeries(s2);
+    TimeSeriesDataset trainData(false, true), testData(false, false);
 
-    cout << "Step\n";
-    StepGenerator g3(5);
-    StepGenerator g4(13);
-    vector<double> s3 = g3.generateTimeSeries(25);
-    vector<double> s4 = g4.generateTimeSeries(25);
+    GaussianGenerator gsg;
+    SinWaveGenerator swg;
+    StepGenerator stg;
 
-    g3.printTimeSeries(s3);
-    g4.printTimeSeries(s4);
+    vector<double> gaussian1 = gsg.generateTimeSeries(11);
+    trainData.addTimeSeries(gaussian1, 0);
+    vector<double> gaussian2 = gsg.generateTimeSeries(11);
+    trainData.addTimeSeries(gaussian2, 0);
 
-    cout << "SinWave\n";
-    SinWaveGenerator g5(5);
-    SinWaveGenerator g6(13);
-    vector<double> s5 = g5.generateTimeSeries(25);
-    vector<double> s6 = g6.generateTimeSeries(25);
+    vector<double> sin1 = swg.generateTimeSeries(11);
+    trainData.addTimeSeries(sin1, 1);
+    vector<double> sin2 = swg.generateTimeSeries(11);
+    trainData.addTimeSeries(sin2, 1);
 
-    g5.printTimeSeries(s5);
-    g6.printTimeSeries(s6);
+    vector<double> step1 = stg.generateTimeSeries(11);
+    trainData.addTimeSeries(step1, 2);
+    vector<double> step2 = stg.generateTimeSeries(11);
+    trainData.addTimeSeries(step2, 2);
 
-    GaussianGenerator g7;
-    StepGenerator g8;
-    SinWaveGenerator g9;
-    
-    return 0;
+    vector<int> ground_truth;
+    testData.addTimeSeries(gsg.generateTimeSeries(11));
+    ground_truth.push_back(0);
+
+    testData.addTimeSeries(swg.generateTimeSeries(11));
+    ground_truth.push_back(1);
+
+    testData.addTimeSeries(stg.generateTimeSeries(11));
+    ground_truth.push_back(2);
+
+    KNN knn_1(1, "dtw");
+
+    cout << knn_1.evaluate(trainData, testData, ground_truth) << endl;
+
+    KNN knn_2(2, "euclidean_distance");
+
+    cout << knn_2.evaluate(trainData, testData, ground_truth) << endl;
+
+    KNN knn_3(3, "euclidean_distance");
+
+    cout << knn_3.evaluate(trainData, testData, ground_truth) << endl;
 }
